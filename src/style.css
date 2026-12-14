@@ -196,3 +196,9 @@ input:focus, textarea:focus { border-color: var(--lime); }
 .c-gd { color: var(--gold); border-color: var(--gold); }
 .c-cy { color: var(--cyan); border-color: var(--cyan); }
 .c-lm { color: var(--lime); border-color: var(--lime); }
+
+.contact-box { margin-top: calc(var(--u) * 8); padding-top: calc(var(--u) * 6); border-top: 1px dashed var(--line); }
+.contact-row { display: flex; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 4); align-items: stretch; }
+.contact-row input { flex: 1; min-width: 0; font-size: calc(var(--u) * 7.5); font-weight: 700; text-align: left; padding: calc(var(--u) * 4); }
+.contact-row .btn { margin-top: 0; }
+.mail-link { display: inline-block; margin-top: calc(var(--u) * 4); color: var(--cyan); font-size: calc(var(--u) * 7); font-weight: 700; }

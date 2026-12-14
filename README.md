@@ -4,6 +4,10 @@
 변경 내역: [v3](docs/feedback_v3.md) · [v2](docs/feedback_v2.md)
 설계 문서: [docs/ghost_relay_spec.md](docs/ghost_relay_spec.md)
 
+## 문의 · 버그 제보
+
+soodalgames.official@gmail.com
+
 ## 출품 파일
 
 `dist/ghost-relay.html` — 이 파일 하나만 saaskr에 올리면 됩니다 (약 130KB, 외부 파일·CDN·웹폰트 없음).

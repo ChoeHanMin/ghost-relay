@@ -214,6 +214,12 @@ input:focus, textarea:focus { border-color: var(--lime); }
 .c-cy { color: var(--cyan); border-color: var(--cyan); }
 .c-lm { color: var(--lime); border-color: var(--lime); }
 
+.contact-box { margin-top: calc(var(--u) * 8); padding-top: calc(var(--u) * 6); border-top: 1px dashed var(--line); }
+.contact-row { display: flex; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 4); align-items: stretch; }
+.contact-row input { flex: 1; min-width: 0; font-size: calc(var(--u) * 7.5); font-weight: 700; text-align: left; padding: calc(var(--u) * 4); }
+.contact-row .btn { margin-top: 0; }
+.mail-link { display: inline-block; margin-top: calc(var(--u) * 4); color: var(--cyan); font-size: calc(var(--u) * 7); font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -366,6 +372,12 @@ input:focus, textarea:focus { border-color: var(--lime); }
           <p><b>개인 점수(순위)</b> = 거리(m) + 별×5<br><b>팀 점수</b> = <b class="cy">싱크</b>×3 + <b class="gd">구조</b>×10, 모든 주자가 함께 쌓아요<br>
           <b class="cy">싱크</b>: 유령과 같은 순간에 점프 · <b class="gd">구조</b>: 앞 주자 아무도 못 먹은 <b class="gd">금색 별</b> 먹기</p></div>
         <p class="muted small-p">아래 길은 안전하고, 위쪽 발판 길은 어렵지만 별이 많아요. 마지막 8초에는 <b class="gd">피날레 별길</b>이 나와요. <b class="cy">협동 모드</b>에서는 앞 주자가 빠진 구덩이에 유령 발판이 남아요. 같은 맵을 다시 하면 보라색 <b>내 최고 기록 유령</b>과 겨뤄요.</p>
+        <div class="contact-box">
+          <div class="field-label">문의 · 버그 제보</div>
+          <p class="muted small-p">이상한 점이나 아이디어가 있으면 메일로 알려 주세요. 버그는 어떤 기기·브라우저에서, 무엇을 했을 때 생겼는지 적어 주면 빨리 고칠 수 있어요.</p>
+          <div class="contact-row"><input id="contact-email" type="text" readonly value="soodalgames.official@gmail.com"><button class="btn small-btn outline" id="btn-copy-email">복사</button></div>
+          <a class="mail-link" href="mailto:soodalgames.official@gmail.com?subject=%5B%EA%B3%A0%EC%8A%A4%ED%8A%B8%20%EB%A6%B4%EB%A0%88%EC%9D%B4%5D%20%EB%AC%B8%EC%9D%98">메일 앱으로 보내기</a>
+        </div>
         <button class="btn primary" id="btn-howto-ok">알겠어요</button>
       </div>
     </section>
@@ -986,7 +998,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GR;
 (function () {
   'use strict';
   var C = GR.C, F = GR.F, S = GR.S, FP = C.FP, GY = C.GROUND_Y, DIFF = GR.DIFF;
-  var GAME_URL = 'https://choehanmin.github.io/ghost-relay/'; // 공유 문구에 들어가는 게임 주소
+  var GAME_URL = 'https://choehanmin.github.io/ghost-relay/';
+  var CONTACT_EMAIL = 'soodalgames.official@gmail.com'; // 문의·버그 제보 // 공유 문구에 들어가는 게임 주소
   var FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
   var HAT_COLORS = ['#FF5A5A', '#4D8BFF', '#FFE14D', '#4CD964', '#FF9F43', '#A66BFF', '#FF7AC6', '#FFFFFF', '#3D4BB8', '#9C6B3E'];
   var HAT_NAMES = ['빨강', '파랑', '노랑', '초록', '주황', '보라', '분홍', '흰색', '남색', '갈색'];
@@ -2259,6 +2272,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GR;
   on('btn-me-nick', function () { openNick({ save: true, value: G.name, onOk: openMe, onCancel: openMe }); });
   on('btn-howto', function () { drawHowto(); show('howto'); });
   on('btn-howto-ok', enterTitle);
+  on('btn-copy-email', async function () { toast(await copyText($('contact-email').value, $('contact-email')) ? '메일 주소를 복사했어요' : '주소가 선택됐어요. 길게 눌러 복사하세요'); });
   on('btn-sound', function () { Sound.setOn(!Sound.isOn()); refreshTitle(); toast(Sound.isOn() ? '소리 켬' : '소리 끔'); });
   on('btn-nick-ok', submitNick);
   on('btn-nick-cancel', function () { var o = nickOpts; nickOpts = null; ((o && o.onCancel) || enterTitle)(); });

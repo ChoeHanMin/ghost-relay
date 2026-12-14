@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   var C = GR.C, F = GR.F, S = GR.S, FP = C.FP, GY = C.GROUND_Y, DIFF = GR.DIFF;
-  var GAME_URL = 'https://choehanmin.github.io/ghost-relay/'; // 공유 문구에 들어가는 게임 주소
+  var GAME_URL = 'https://choehanmin.github.io/ghost-relay/';
+  var CONTACT_EMAIL = 'soodalgames.official@gmail.com'; // 문의·버그 제보 // 공유 문구에 들어가는 게임 주소
   var FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
   var HAT_COLORS = ['#FF5A5A', '#4D8BFF', '#FFE14D', '#4CD964', '#FF9F43', '#A66BFF', '#FF7AC6', '#FFFFFF', '#3D4BB8', '#9C6B3E'];
   var HAT_NAMES = ['빨강', '파랑', '노랑', '초록', '주황', '보라', '분홍', '흰색', '남색', '갈색'];
@@ -1278,6 +1279,7 @@
   on('btn-me-nick', function () { openNick({ save: true, value: G.name, onOk: openMe, onCancel: openMe }); });
   on('btn-howto', function () { drawHowto(); show('howto'); });
   on('btn-howto-ok', enterTitle);
+  on('btn-copy-email', async function () { toast(await copyText($('contact-email').value, $('contact-email')) ? '메일 주소를 복사했어요' : '주소가 선택됐어요. 길게 눌러 복사하세요'); });
   on('btn-sound', function () { Sound.setOn(!Sound.isOn()); refreshTitle(); toast(Sound.isOn() ? '소리 켬' : '소리 끔'); });
   on('btn-nick-ok', submitNick);
   on('btn-nick-cancel', function () { var o = nickOpts; nickOpts = null; ((o && o.onCancel) || enterTitle)(); });
